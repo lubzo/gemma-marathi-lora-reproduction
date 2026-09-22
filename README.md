@@ -17,7 +17,6 @@ When noisy data is translated into a low-resource language like Marathi, errors 
 ### My Research Question
 > **Does fine-tuning on a cleaned dataset ([`unsloth/alpaca-cleaned`](https://huggingface.co/datasets/unsloth/alpaca-cleaned)) translated to Marathi prevent capability degradation on reasoning benchmarks or improve performance compared to the original paper?**
 
-Additionally, because the original paper reported single "F1" values without clarifying whether they used **Binary F1** (class 1) or **Macro F1** (unweighted class average), I report **Accuracy**, **Binary F1 (Cls 1)**, and **Macro F1** across all benchmarks to ensure complete transparency.
 
 ---
 
@@ -44,7 +43,7 @@ The benchmark suite consists of **3 Marathi tasks** (`IndicSentiment`, `IndicCOP
 
 ## 🔬 Detailed Benchmark Breakdown (Accuracy, Binary F1, Macro F1 vs. Paper)
 
-Because prior work did not document which F1 formulation was reported, the tables below report all three metrics side-by-side with the paper's published numbers.
+The tables below report all three metrics side-by-side with the paper's published numbers.
 
 ### 1. Gemma-2-2B (`google/gemma-2-2b`)
 
@@ -135,9 +134,7 @@ Because prior work did not document which F1 formulation was reported, the table
    * Any divergence between my hyperparameter assumptions and whatever unstated setup the original authors ran could contribute to numerical variance.
 2. **Translation Engine & Cost Constraints (NLLB vs. Google Translate)**:
    * The paper authors translated 52k samples using the proprietary Google Translate API. Due to budget and cost implications of cloud translation APIs at scale, I translated the cleaned Alpaca dataset using open-source **Meta NLLB-200** via `CTranslate2` (`nllb-200-distilled-600M` / `1.3B`). While NLLB produces high-quality Marathi translations, subtle syntactic and vocabulary differences between translation engines can influence fine-tuning dynamics.
-3. **Evaluation Metric Ambiguity**:
-   * The original paper only published a single "F1" column without defining whether it represented Binary F1 (class 1) or Macro F1. In AI4Bharat's evaluation harness, binary tasks default to binary F1, whereas multiclass tasks default to macro F1. By reporting Accuracy, Binary F1, and Macro F1, my results demonstrate how metric selection drastically affects perceived model success.
-4. **Hardware & Quantization Constraints**:
+3. **Hardware & Quantization Constraints**:
    * Fine-tuning was conducted on single cloud GPU instances (RTX A4500/A5000) using 16-bit precision (`bfloat16`/`float16`) with sequence lengths capped at 512 tokens.
 
 ---
