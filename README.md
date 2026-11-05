@@ -104,7 +104,7 @@ The tables below report all three metrics side-by-side with the paper's publishe
 1. **Directional Trajectory on Gemma-2-2B Marathi Sentiment**:
    * **In the paper**: The authors observed an overall **performance drop** in their reported sentiment F1 metric when adapting Gemma-2-2B with uncleaned Alpaca dataset.
    * **In my reproduction**: With Cleaned Alpaca, I observed **consistent performance gains** across all evaluated metrics: Accuracy gained from `0.9180` to `0.9520`, Macro F1 gained from `0.9172` to `0.9519`, and Binary F1 gained from `0.9093` to `0.9502`.
-   * *Metric comparability note*: Because the original paper did not specify which F1 variant was reported, I do not claim point-for-point decimal parity. Instead, the critical takeaway is that the sentiment degradation reported in the original paper did not occur when training on cleaned data.
+   
 2. **Forgetting on English Reasoning Persists**:
    * Both studies observe a sharp **capability loss** on English science reasoning (ARC-Easy and ARC-Challenge) after Marathi LoRA adaptation. In my runs, ARC-Challenge dropped significantly on both Gemma-2-2B (Accuracy: `0.6570` $\rightarrow$ `0.4300`, Macro F1: `0.5247` $\rightarrow$ `0.3043`) and Gemma-2-2B-IT (Accuracy: `0.5410` $\rightarrow$ `0.2961`, Macro F1: `0.5404` $\rightarrow$ `0.1782`).
    * **Takeaway:** While training on cleaned data improved Marathi sentiment on Gemma-2-2B and yielded solid IndicXNLI scores, it did not prevent the decline on English science reasoning (ARC). This indicates that dataset cleaning alone is insufficient to preserve source-language reasoning capabilities, at least under my fixed LoRA configuration. 
