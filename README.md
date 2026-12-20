@@ -21,7 +21,7 @@ The original study fine-tuned Gemma models on a Marathi-translated version of th
 
 The benchmark suite consists of **3 Marathi tasks** (`IndicSentiment`, `IndicCOPA`, `IndicXNLI`) and **2 English science reasoning tasks** (`ARC-Easy`, `ARC-Challenge`) to evaluate the model's Marathi acquisition and English capability retention.
 
-### High-Level Macro F1 Comparison
+### High-Level Macro F1 Comparison between Base model and fine-tuned model
 
 | Model | IndicSentiment | ARC-Easy | ARC-Challenge | IndicCOPA | IndicXNLI |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -38,7 +38,7 @@ The benchmark suite consists of **3 Marathi tasks** (`IndicSentiment`, `IndicCOP
 
 ---
 
-## 🔬 Detailed Benchmark Breakdown (Accuracy, Binary F1, Macro F1 vs. Paper)
+## 🔬 Detailed Benchmark Breakdown (My Macro F1 vs. Paper)
 
 The tables below report all three metrics side-by-side with the paper's published numbers.
 
