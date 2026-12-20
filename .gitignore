@@ -11,6 +11,8 @@ __pycache__/
 /.vscode
 /.idea
 /.fleet
+/docs
+DATASET_CARD.md
 
 # Logs
 error.log

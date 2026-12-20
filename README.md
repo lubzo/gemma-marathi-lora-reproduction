@@ -6,23 +6,20 @@ A reproduction and re-evaluation of [*"Challenges in Adapting Multilingual LLMs 
 
 ## 🎯 Motivation: Why Reproduce with a Cleaned Dataset?
 
-The original study fine-tuned Gemma models on a Marathi-translated version of the original **Stanford Alpaca 52k** dataset. However, the original Stanford Alpaca dataset contains documented quality issues:
-* **Hallucinations & Factually Contradictory Answers**: Fabricated citations, incorrect factual knowledge, and flawed maths.
-* **Malformed Code & Syntax Errors**: Truncated code blocks and invalid syntax that confuse language model completion.
-* **Empty or Degenerate Outputs**: Hundreds of samples where the teacher model produced blank responses or repetitive phrases.
+The original study fine-tuned Gemma models on a Marathi-translated version of the original **Stanford Alpaca 52k** dataset. However, the original Stanford Alpaca dataset contains documented quality issues like:
+* **Hallucinations & Incorrect Maths**: Fabricated citations, incorrect facts and maths.
+* **Empty Outputs**: Many samples where model produced blank responses or repetitive phrases.
 * **Low-Quality Prompts**: Ambiguous, repetitive, or ungrounded instructions.
 
-When noisy data is translated into a low-resource language like Marathi, errors compound: hallucinations translate into ungrammatical Marathi phrasing, and syntax errors produce malformed token structures.
-
 ### My Research Question
-> **Does fine-tuning on a cleaned dataset ([`unsloth/alpaca-cleaned`](https://huggingface.co/datasets/unsloth/alpaca-cleaned)) translated to Marathi prevent capability degradation on reasoning benchmarks or improve performance compared to the original paper?**
+> **Does fine-tuning on a cleaned dataset ([`unsloth/alpaca-cleaned`](https://huggingface.co/datasets/unsloth/alpaca-cleaned)) translated to Marathi improve performance compared to the original paper?**
 
 
 ---
 
 ## 📊 Results Summary
 
-The benchmark suite consists of **3 Marathi tasks** (`IndicSentiment`, `IndicCOPA`, `IndicXNLI`) and **2 English science reasoning tasks** (`ARC-Easy`, `ARC-Challenge`) to evaluate both Marathi acquisition and English capability retention ("catastrophic forgetting").
+The benchmark suite consists of **3 Marathi tasks** (`IndicSentiment`, `IndicCOPA`, `IndicXNLI`) and **2 English science reasoning tasks** (`ARC-Easy`, `ARC-Challenge`) to evaluate the model's Marathi acquisition and English capability retention.
 
 ### High-Level Macro F1 Comparison
 
@@ -101,23 +98,23 @@ The tables below report all three metrics side-by-side with the paper's publishe
 
 ## 🔍 What I Found vs. the Paper
 
-1. **Directional Trajectory on Gemma-2-2B Marathi Sentiment**:
-   * **In the paper**: The authors observed an overall **performance drop** in their reported sentiment F1 metric when adapting Gemma-2-2B with uncleaned Alpaca dataset.
-   * **In my reproduction**: With Cleaned Alpaca, I observed **consistent performance gains** across all evaluated metrics: Accuracy gained from `0.9180` to `0.9520`, Macro F1 gained from `0.9172` to `0.9519`, and Binary F1 gained from `0.9093` to `0.9502`.
+1. **Gemma-2-2B Marathi Sentiment**:
+   * **In the paper**: The authors observed a **performance drop** in their reported sentiment F1 score when fine-tuning the Gemma-2-2B with the uncleaned Alpaca dataset.
+   * **In my reproduction**: Fine-tuning on cleaned Alpaca dataset improved Macro F1 from `0.9172` to `0.9519`.
    
 2. **Forgetting on English Reasoning Persists**:
-   * Both studies observe a sharp **capability loss** on English science reasoning (ARC-Easy and ARC-Challenge) after Marathi LoRA adaptation. In my runs, ARC-Challenge dropped significantly on both Gemma-2-2B (Accuracy: `0.6570` $\rightarrow$ `0.4300`, Macro F1: `0.5247` $\rightarrow$ `0.3043`) and Gemma-2-2B-IT (Accuracy: `0.5410` $\rightarrow$ `0.2961`, Macro F1: `0.5404` $\rightarrow$ `0.1782`).
-   * **Takeaway:** While training on cleaned data improved Marathi sentiment on Gemma-2-2B and yielded solid IndicXNLI scores, it did not prevent the decline on English science reasoning (ARC). This indicates that dataset cleaning alone is insufficient to preserve source-language reasoning capabilities, at least under my fixed LoRA configuration. 
+   * Both studies observe a drop on English science reasoning (ARC-Easy and ARC-Challenge) after Marathi LoRA adaptation. In my runs, ARC-Challenge dropped significantly on both Gemma-2-2B (Macro F1: `0.5247` $\rightarrow$ `0.3043`) and Gemma-2-2B-IT (Macro F1: `0.5404` $\rightarrow$ `0.1782`).
+   * **Takeaway:** Training on a cleaned dataset, did not prevent the decline on English science reasoning (ARC).
 3. **IndicXNLI Retention Relative to Paper**:
    * On IndicXNLI, fine-tuning on Cleaned Alpaca yielded scores that remained consistently higher than the paper's reported numbers across models:
-     * `gemma-2-2b`: Base (`0.3782` Acc, `0.3075` Macro F1) $\rightarrow$ Marathi LoRA (`0.4439` Acc, `0.3551` Macro F1, vs. paper's `0.2753`).
-     * `gemma-2b`: Base (`0.3323` Acc, `0.1869` Macro F1) $\rightarrow$ Marathi LoRA (`0.3451` Acc, `0.2906` Macro F1, vs. paper's `0.1675`).
-     * `gemma-2-2b-it`: Base (`0.3956` Acc, `0.2977` Macro F1) $\rightarrow$ Marathi LoRA (`0.3597` Acc, `0.2727` Macro F1, vs. paper's `0.1667`).
-   * Cleaned training data generally preserved higher cross-lingual inference performance relative to the original paper's reported results.
+     * `gemma-2-2b`: Base (`0.3075` Macro F1) $\rightarrow$ Marathi LoRA (`0.3551` Macro F1, vs. paper's `0.2753`).
+     * `gemma-2b`: Base (`0.1869` Macro F1) $\rightarrow$ Marathi LoRA (`0.2906` Macro F1, vs. paper's `0.1675`).
+     * `gemma-2-2b-it`: Base (`0.2977` Macro F1) $\rightarrow$ Marathi LoRA (`0.2727` Macro F1, vs. paper's `0.1667`).
+   * The models had higher cross-lingual inference performance relative to the original paper's reported results.
 4. **IndicCOPA Results (Causal Reasoning)**:
-   * Across all models, accuracy remained near **50%** (ranging between 49.3% and 57.0%), which is close to the 50% random-choice baseline for a two-choice task.
+   * Across all models, accuracy ranged between 49.3% and 57.0%
    * Fine-tuning did not produce any significant improvements on this benchmark.
-   * *(Note: The original paper reported only F1 scores between 0.29 and 0.72, and did not publish accuracy).*
+   * *(Note: The original paper reported F1 scores between 0.29 and 0.72).*
 
 ---
 
@@ -133,7 +130,7 @@ The tables below report all three metrics side-by-side with the paper's publishe
      * Epoch count $= 3$
    * Any divergence between my hyperparameter assumptions and whatever unstated setup the original authors ran could contribute to numerical variance.
 2. **Translation Engine & Cost Constraints (NLLB vs. Google Translate)**:
-   * The paper authors translated 52k samples using the proprietary Google Translate API. Due to budget and cost implications of cloud translation APIs at scale, I translated the cleaned Alpaca dataset using open-source **Meta NLLB-200** via `CTranslate2` (`nllb-200-distilled-600M` / `1.3B`). While NLLB produces high-quality Marathi translations, subtle syntactic and vocabulary differences between translation engines can influence fine-tuning dynamics.
+   * The paper authors translated 52k samples using the proprietary Google Translate API. Due to budget and cost implications of cloud translation APIs at scale, I translated the cleaned Alpaca dataset using open-source **Meta NLLB-200** with `CTranslate2` (`nllb-200-distilled-600M` / `1.3B`). While NLLB produces high-quality Marathi translations, subtle syntactic and vocabulary differences between translation engines can influence the final resulting model.
 3. **Hardware & Quantization Constraints**:
    * Fine-tuning was conducted on single cloud GPU instances (RTX A4500/A5000) using 16-bit precision (`bfloat16`/`float16`) with sequence lengths capped at 512 tokens.
 
