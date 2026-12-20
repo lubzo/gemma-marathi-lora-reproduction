@@ -46,44 +46,36 @@ The tables below report all three metrics side-by-side with the paper's publishe
 
 | Model | Metric | IndicSentiment | ARC-Easy | ARC-Challenge | IndicCOPA | IndicXNLI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-|  **google/gemma-2-2b (Base)** | Binary F1 (Cls 1) | 0.9093 | N/A | N/A | 0.6013 | N/A |
-| | Macro F1 | 0.9172 | 0.6463 | 0.5247 | 0.5671 | 0.3075 |
+| **google/gemma-2-2b (Base)** | Macro F1 | 0.9172 | 0.6463 | 0.5247 | 0.5671 | 0.3075 |
 | | *Paper Reported F1* | *0.9206* | *0.6384* | *0.6463* | *0.6577* | *0.2191* |
-| **gemma-2-2b-marathi-lora** | Binary F1 (Cls 1) | 0.9502 | N/A | N/A | 0.6687 | N/A |
-| | Macro F1 | 0.9519 | 0.7924 | 0.3043 | 0.3846 | 0.3551 |
+| **gemma-2-2b-marathi-lora** | Macro F1 | 0.9519 | 0.7924 | 0.3043 | 0.3846 | 0.3551 |
 | | *Paper Reported F1* | *0.8411* | *0.6135* | *0.5271* | *0.5764* | *0.2753* |
 
 ### 2. Gemma-2-2B-IT (`google/gemma-2-2b-it`)
 
 | Model | Metric | IndicSentiment | ARC-Easy | ARC-Challenge | IndicCOPA | IndicXNLI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **google/gemma-2-2b-it (Base)**  | Binary F1 (Cls 1) | 0.9560 | N/A | N/A | 0.0179 | N/A |
-| | Macro F1 | 0.9560 | 0.8799 | 0.5404 | 0.3443 | 0.2977 |
+| **google/gemma-2-2b-it (Base)** | Macro F1 | 0.9560 | 0.8799 | 0.5404 | 0.3443 | 0.2977 |
 | | *Paper Reported F1* | *0.9749* | *0.6851* | *0.7210* | *0.7210* | *0.2814* |
-| **gemma-2-2b-it-marathi-lora**  | Binary F1 (Cls 1) | 0.9657 | N/A | N/A | 0.0000 | N/A |
-| | Macro F1 | 0.9660 | 0.6135 | 0.1782 | 0.3343 | 0.2727 |
+| **gemma-2-2b-it-marathi-lora** | Macro F1 | 0.9660 | 0.6135 | 0.1782 | 0.3343 | 0.2727 |
 | | *Paper Reported F1* | *0.9589* | *0.6343* | *0.6374* | *0.5835* | *0.1667* |
 
 ### 3. Gemma-2B (`google/gemma-2b`)
 
 | Model | Metric | IndicSentiment | ARC-Easy | ARC-Challenge | IndicCOPA | IndicXNLI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **gemma-2b (Base)**  | Binary F1 (Cls 1) | 0.9000 | N/A | N/A | 0.5648 | N/A |
-| | Macro F1 | 0.9074 | 0.4902 | 0.4201 | 0.4792 | 0.1869 |
+| **gemma-2b (Base)** | Macro F1 | 0.9074 | 0.4902 | 0.4201 | 0.4792 | 0.1869 |
 | | *Paper Reported F1* | *0.7772* | *0.4435* | *0.4240* | *0.6547* | *0.3582* |
-| **gemma-2b-marathi-lora** | Binary F1 (Cls 1) | 0.8195 | N/A | N/A | 0.6595 | N/A |
-| | Macro F1 | 0.8441 | 0.2076 | 0.1339 | 0.3594 | 0.2906 |
+| **gemma-2b-marathi-lora** | Macro F1 | 0.8441 | 0.2076 | 0.1339 | 0.3594 | 0.2906 |
 | | *Paper Reported F1* | *0.9397* | *0.6048* | *0.3848* | *0.4219* | *0.1675* |
 
 ### 4. Gemma-2B-IT (`google/gemma-2b-it`)
 
 | Model | Metric | IndicSentiment | ARC-Easy | ARC-Challenge | IndicCOPA | IndicXNLI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **gemma-2b-it (Base)**  | Binary F1 (Cls 1) | 0.6617 | N/A | N/A | 0.0000 | N/A |
-| | Macro F1 | 0.3556 | 0.1893 | 0.2507 | 0.3343 | 0.1696 |
+| **gemma-2b-it (Base)** | Macro F1 | 0.3556 | 0.1893 | 0.2507 | 0.3343 | 0.1696 |
 | | *Paper Reported F1* | *0.7444* | *0.4651* | *0.4043* | *0.2963* | *0.3066* |
-| **gemma-2b-it-marathi-lora** | Binary F1 (Cls 1) | 0.8724 | N/A | N/A | 0.2191 | N/A |
-| | Macro F1 | 0.8710 | 0.0895 | 0.2052 | 0.4269 | 0.1919 |
+| **gemma-2b-it-marathi-lora** | Macro F1 | 0.8710 | 0.0895 | 0.2052 | 0.4269 | 0.1919 |
 | | *Paper Reported F1* | *—* | *—* | *—* | *—* | *—* |
 
 ---
