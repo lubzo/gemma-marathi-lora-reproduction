@@ -1,5 +1,3 @@
-# Gemma + LoRA PEFT for Marathi — Reproduction & Re-evaluation
-
 A reproduction and re-evaluation of [*"Challenges in Adapting Multilingual LLMs to Low-Resource Languages using LoRA PEFT Tuning"*](https://aclanthology.org/2025.chipsal-1.22.pdf) (Khade et al., CHiPSAL 2025).
 
 ---
